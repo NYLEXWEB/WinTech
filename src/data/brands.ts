@@ -1,0 +1,133 @@
+export interface Brand {
+  name: string;
+  category: string;
+  description: string;
+  badge: string;
+  logoText: string;
+  logoImage: string;
+  partnerTier: "Tier 1 Strategic OEM" | "Authorized Partner" | "Certified Integrator";
+  specialty: string;
+}
+
+export const brandsData: Brand[] = [
+  {
+    name: "Hikvision",
+    category: "CCTV & AI Surveillance",
+    description: "World-leading provider of 4K ColorVu, AcuSense deep-learning cameras, and AI perimeter intrusion detection.",
+    badge: "Authorized Strategic OEM",
+    logoText: "HIKVISION",
+    logoImage: "/images/brands/hikvision.png",
+    partnerTier: "Tier 1 Strategic OEM",
+    specialty: "4K ColorVu, AcuSense AI & DeepinView NVRs",
+  },
+  {
+    name: "Dahua Technology",
+    category: "Video Surveillance & IoT",
+    description: "Global video-centric smart IoT solutions, high-speed PTZ tracking cameras, and thermal imaging cameras.",
+    badge: "Certified Systems Partner",
+    logoText: "alhua",
+    logoImage: "/images/brands/dahua.jpg",
+    partnerTier: "Tier 1 Strategic OEM",
+    specialty: "Starlight PTZ, WizSense & Thermal AI",
+  },
+  {
+    name: "CP PLUS",
+    category: "Security & Surveillance",
+    description: "Advanced German-engineered security solutions, multi-channel hybrid DVRs, and cloud-connected IP cameras.",
+    badge: "Gold Integration Partner",
+    logoText: "CP PLUS",
+    logoImage: "/images/brands/cpplus.png",
+    partnerTier: "Certified Integrator",
+    specialty: "Hybrid 5-in-1 DVRs, Guard+ & InstaOn Cloud",
+  },
+  {
+    name: "Honeywell",
+    category: "Electronic Security & Access",
+    description: "Commercial building safety, intrusion prevention panels, environmental sensors, and perimeter security.",
+    badge: "Authorized System Partner",
+    logoText: "Honeywell",
+    logoImage: "/images/brands/honeywell.svg",
+    partnerTier: "Tier 1 Strategic OEM",
+    specialty: "VISTA Alarms, Pro-Watch & Dual Beam Sensors",
+  },
+  {
+    name: "Bosch Security",
+    category: "Enterprise Security & Sound",
+    description: "Precision-engineered commercial access controllers, fire detection, and public address communication systems.",
+    badge: "Certified Enterprise Partner",
+    logoText: "BOSCH",
+    logoImage: "/images/brands/bosch.png",
+    partnerTier: "Tier 1 Strategic OEM",
+    specialty: "Building Integration System & IP Access",
+  },
+  {
+    name: "eSSL Security",
+    category: "Biometrics & Time Attendance",
+    description: "Industry standard biometric fingerprint readers, 3D facial recognition speedgates, and automated tripod turnstiles.",
+    badge: "Premier Biometrics Partner",
+    logoText: "eSSL",
+    logoImage: "/images/brands/essl.jpg",
+    partnerTier: "Authorized Partner",
+    specialty: "SilkBio Face Recognition & Optical Turnstiles",
+  },
+  {
+    name: "Somfy",
+    category: "Gate & Motor Automation",
+    description: "French global leader in automated openings, motorized shades, drapery, and connected entrance motors.",
+    badge: "Certified Automation Partner",
+    logoText: "somfy.",
+    logoImage: "/images/brands/somfy.svg",
+    partnerTier: "Authorized Partner",
+    specialty: "Smart Drapery, Tubular Motors & Radio Fobs",
+  },
+  {
+    name: "Beninca",
+    category: "Italian Gate Automation",
+    description: "100% Made in Italy precision heavy-duty oil-bath sliding gate motors and high-cycle industrial boom barriers.",
+    badge: "Direct Italian Importer",
+    logoText: "BENINCA",
+    logoImage: "/images/brands/beninca.svg",
+    partnerTier: "Authorized Partner",
+    specialty: "Bull 8/15 Sliding Drives & High-Speed Barriers",
+  },
+  {
+    name: "Tata Power Solar",
+    category: "Rooftop Solar Energy",
+    description: "India's largest specialized solar company delivering Tier-1 Mono PERC photovoltaic modules with 25-yr warranties.",
+    badge: "Authorized Solar Integrator",
+    logoText: "TATA POWER SOLAR",
+    logoImage: "/images/brands/tata-solar.svg",
+    partnerTier: "Tier 1 Strategic OEM",
+    specialty: "Mono PERC Half-Cut 550Wp+ & Net Metering",
+  },
+  {
+    name: "Havells",
+    category: "Solar Inverters & Switchgear",
+    description: "High-yield transformerless grid-tied on-grid string solar inverters with dual MPPT and real-time cloud analytics.",
+    badge: "Certified Channel Partner",
+    logoText: "HAVELLS",
+    logoImage: "/images/brands/havells.svg",
+    partnerTier: "Authorized Partner",
+    specialty: "Enviro 3-Phase On-Grid Smart Inverters",
+  },
+  {
+    name: "Luminous",
+    category: "Power Conditioning & Solar",
+    description: "Next-generation solar inverters and solar conversion kits with mobile telemetry and multi-stage surge protection.",
+    badge: "Official Solar Channel",
+    logoText: "LUMINOUS",
+    logoImage: "/images/brands/luminous.svg",
+    partnerTier: "Certified Integrator",
+    specialty: "Solar Grid Inverters & Hybrid PCUs",
+  },
+  {
+    name: "Fibaro",
+    category: "Smart Home Automation",
+    description: "European wireless Z-Wave home automation touch panels, scene controllers, and intelligent lighting dimmers.",
+    badge: "Smart Pro Integrator",
+    logoText: "FIBARO",
+    logoImage: "/images/brands/fibaro.svg",
+    partnerTier: "Certified Integrator",
+    specialty: "Walli Luxury Glass Switches & Home Center",
+  },
+];
