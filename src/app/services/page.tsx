@@ -1,15 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Metadata } from "next";
-import { Shield, Cpu, Zap, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Shield, Volume2, Fingerprint } from "lucide-react";
+import { motion } from "framer-motion";
 import Container from "@/components/common/Container";
 import PageBanner from "@/components/layout/PageBanner";
-import SectionHeading from "@/components/common/SectionHeading";
 import ServiceCard from "@/components/services/ServiceCard";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import ContactCTA from "@/components/home/ContactCTA";
-import { servicesData, ServiceItem } from "@/data/services";
+import { servicesData } from "@/data/services";
 
 export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState<string>("all");
@@ -17,9 +16,9 @@ export default function ServicesPage() {
 
   const categories = [
     { label: "All Solutions", key: "all" },
-    { label: "Security Systems", key: "security-systems", icon: Shield },
-    { label: "Automation Solutions", key: "automation-solutions", icon: Cpu },
-    { label: "Solar Energy", key: "solar-energy", icon: Zap },
+    { label: "CCTV Systems", key: "cctv-systems", icon: Shield },
+    { label: "Home Theatre Packages", key: "home-theatre", icon: Volume2 },
+    { label: "Attendance & Security", key: "attendance-security", icon: Fingerprint },
   ];
 
   const filteredServices =
@@ -30,9 +29,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageBanner
-        title="Complete Technology, Security & Automation Solutions"
-        subtitle="Explore our seven core specialized engineering practices designed for residential villas, enterprise facilities, and industrial complexes."
-        badge="Our Services"
+        title="CCTV Systems, Home Theatre Packages & Biometric Attendance"
+        subtitle="Explore our core security surveillance packages, acoustic cinema systems, and workplace punching machine solutions."
+        badge="WinTech Services"
         breadcrumbs={[{ label: "Services" }]}
         bgImage="/images/services/service-cctv.jpg"
       />
@@ -59,12 +58,18 @@ export default function ServicesPage() {
 
           {/* Service Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredServices.map((service) => (
-              <ServiceCard
-                key={service.id}
-                service={service}
-                onEnquire={(name) => setSelectedEnquiry(name)}
-              />
+            {filteredServices.map((service, idx) => (
+              <motion.div
+                key={`${activeTab}-${service.id}`}
+                initial={{ opacity: 0, y: 26, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.55, delay: Math.min(idx * 0.07, 0.35), ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ServiceCard
+                  service={service}
+                  onEnquire={(name) => setSelectedEnquiry(name)}
+                />
+              </motion.div>
             ))}
           </div>
         </Container>
@@ -76,10 +81,10 @@ export default function ServicesPage() {
           <div className="max-w-4xl mx-auto space-y-12">
             <div className="text-center">
               <span className="text-xs uppercase font-medium tracking-[0.2em] text-[#7ac142] block mb-2">
-                Engineering Assurance
+                Service Assurance
               </span>
               <h2 className="text-3xl sm:text-5xl font-light text-[#1a1a1a] tracking-tight leading-tight">
-                Why D Technologies Services Stand Apart
+                Why WinTech Solutions Stand Apart
               </h2>
             </div>
 
@@ -88,9 +93,9 @@ export default function ServicesPage() {
                 <div className="w-10 h-10 rounded-lg bg-[#f0f9eb] text-[#588e2c] flex items-center justify-center font-bold mb-4">
                   01
                 </div>
-                <h3 className="font-bold text-sm text-[#0d0e10]">Concealed Wiring Standard</h3>
+                <h3 className="font-bold text-sm text-[#0d0e10]">Clean Concealed Fitting</h3>
                 <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                  No ugly open wires or dangling cables. All electrical conduits and network runs are neatly routed and labeled.
+                  No loose hanging wires. All camera leads, speaker cables, and attendance units are neatly routed.
                 </p>
               </div>
 
@@ -98,9 +103,9 @@ export default function ServicesPage() {
                 <div className="w-10 h-10 rounded-lg bg-[#f0f9eb] text-[#588e2c] flex items-center justify-center font-bold mb-4">
                   02
                 </div>
-                <h3 className="font-bold text-sm text-[#0d0e10]">Direct Factory Warranty</h3>
+                <h3 className="font-bold text-sm text-[#0d0e10]">Genuine OEM Warranty</h3>
                 <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                  Genuine OEM replacement backing with full serial number tracking and zero counterfeit risks.
+                  Every CCTV DVR/camera, speaker package, and punching machine carries official warranty coverage.
                 </p>
               </div>
 
@@ -108,9 +113,9 @@ export default function ServicesPage() {
                 <div className="w-10 h-10 rounded-lg bg-[#f0f9eb] text-[#588e2c] flex items-center justify-center font-bold mb-4">
                   03
                 </div>
-                <h3 className="font-bold text-sm text-[#0d0e10]">Scheduled Preventive AMC</h3>
+                <h3 className="font-bold text-sm text-[#0d0e10]">Quick Local Support</h3>
                 <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                  Comprehensive Annual Maintenance Contracts with quarterly health checks and emergency breakdown response.
+                  Reach us directly via phone call or WhatsApp for remote troubleshooting and fast on-site service.
                 </p>
               </div>
             </div>

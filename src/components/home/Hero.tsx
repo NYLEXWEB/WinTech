@@ -1,36 +1,56 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, ChevronDown } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { companyData } from "@/data/company";
 
 export default function Hero() {
   const router = useRouter();
-  const [activeCategory, setActiveCategory] = useState<"security" | "automation" | "solar">("security");
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [activeCategory, setActiveCategory] = useState<"cctv" | "cinema" | "attendance">("cctv");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedType, setSelectedType] = useState("");
   const [selectedSector, setSelectedSector] = useState("");
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.2]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0px", "60px"]);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (activeCategory === "security") {
-      router.push(`/services?category=security-systems`);
-    } else if (activeCategory === "automation") {
-      router.push(`/services?category=automation-solutions`);
+    if (activeCategory === "cctv") {
+      router.push(`/services?category=cctv-systems`);
+    } else if (activeCategory === "cinema") {
+      router.push(`/services?category=home-theatre`);
     } else {
-      router.push(`/services?category=solar-energy`);
+      router.push(`/services?category=attendance-security`);
     }
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between pt-32 pb-16 overflow-hidden">
-      {/* Full-bleed Luxury Penthouse Background (Exact visual from Screenshot 1) */}
-      <div className="absolute inset-0 z-0">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen flex flex-col justify-between pt-32 pb-16 overflow-hidden"
+    >
+      {/* Full-bleed Luxury Architectural Background with Smooth Scroll Parallax */}
+      <motion.div
+        style={{ y: bgY, scale: bgScale }}
+        initial={{ opacity: 0.4, scale: 1.08 }}
+        animate={{ opacity: 1, scale: 1.02 }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 z-0 will-change-transform"
+      >
         <Image
           src="/images/hero/hero-bg.jpg"
-          alt="Luxury Architectural Interior with Sunset Skyline"
+          alt="Luxury Architectural Interior with Smart Security and Cinema Systems"
           fill
           priority
           sizes="100vw"
@@ -38,24 +58,37 @@ export default function Hero() {
         />
         {/* Warm twilight tinted darkening overlay matching Coreo aesthetic */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/85" />
-      </div>
+      </motion.div>
 
       {/* Hero Headline & Floating Capsule */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center mt-auto mb-7 sm:mb-9 space-y-4 sm:space-y-5">
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-white leading-[1.15]">
-          Choreographing Your Technology Needs
-        </h1>
+      <motion.div
+        style={{ opacity: contentOpacity, y: contentY }}
+        className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center mt-auto mb-7 sm:mb-9 space-y-4 sm:space-y-5"
+      >
+        <motion.h1
+          initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-white leading-[1.15]"
+        >
+          Securing Homes, Offices & Cinema Spaces
+        </motion.h1>
 
-        {/* Floating Capsule - Direct WhatsApp Live Chat to 82817 23459 */}
-        <div className="flex justify-center">
+        {/* Floating Capsule - Direct WhatsApp Live Chat */}
+        <motion.div
+          initial={{ opacity: 0, y: 18, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center"
+        >
           <a
             href={`https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(
-              "Hello D Technologies, I would like to connect for a live consultation."
+              `Hello ${companyData.name} Team, I would like to connect for a product & service consultation.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-[#201815]/75 hover:bg-[#201815]/90 backdrop-blur-md border border-[#62b938] shadow-[0_0_14px_rgba(98,185,56,0.35)] text-white text-xs sm:text-sm font-medium transition-all duration-200 group hover:scale-[1.02] active:scale-95"
-            title="Chat directly on WhatsApp (+91 82817 23459)"
+            title={`Chat directly on WhatsApp (${companyData.phoneDisplay})`}
           >
             <span className="w-5 h-5 rounded-full bg-[#62b938] flex items-center justify-center text-white shadow-xs">
               <svg className="w-2.5 h-2.5 text-white fill-current" viewBox="0 0 24 24">
@@ -65,13 +98,19 @@ export default function Hero() {
                 <rect x="19.5" y="8" width="3" height="8" rx="1.5" />
               </svg>
             </span>
-            <span className="font-light tracking-wide text-white/95">Try D-Tech</span>
+            <span className="font-light tracking-wide text-white/95">Try WinTech</span>
           </a>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      {/* Floating Frosted Glass Search & Filter Widget (100% Exact Coreo Proportions & Size from Reference) */}
-      <div className="relative z-10 max-w-[820px] w-full mx-auto px-4 sm:px-6 mb-8">
+      {/* Floating Frosted Glass Search & Filter Widget (Exact Coreo Proportions) */}
+      <motion.div
+        style={{ opacity: contentOpacity, y: contentY }}
+        initial={{ opacity: 0, y: 36, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.85, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-[820px] w-full mx-auto px-4 sm:px-6 mb-8"
+      >
         <div
           className="rounded-[36px] sm:rounded-[46px] p-5 sm:p-7 pt-5 sm:pt-6 pb-6 sm:pb-7 shadow-[0_24px_60px_rgba(0,0,0,0.55)] border border-white/12"
           style={{
@@ -85,46 +124,46 @@ export default function Hero() {
             <div className="inline-flex items-center rounded-full bg-black/40 backdrop-blur-md p-1 border border-white/12 shadow-inner">
               <button
                 type="button"
-                onClick={() => setActiveCategory("security")}
-                className={`px-6 sm:px-7 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm tracking-wide transition-all duration-200 ${
-                  activeCategory === "security"
+                onClick={() => setActiveCategory("cctv")}
+                className={`px-5 sm:px-7 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm tracking-wide transition-all duration-200 ${
+                  activeCategory === "cctv"
                     ? "bg-[#ede7df] text-[#1a1a1a] font-semibold shadow-xs"
                     : "text-white/80 hover:text-white font-light"
                 }`}
               >
-                Security
+                CCTV Systems
               </button>
 
-              {activeCategory !== "security" && activeCategory !== "automation" && (
+              {activeCategory !== "cctv" && activeCategory !== "cinema" && (
                 <span className="h-3.5 w-px bg-white/15 mx-0.5" />
               )}
 
               <button
                 type="button"
-                onClick={() => setActiveCategory("automation")}
+                onClick={() => setActiveCategory("cinema")}
                 className={`px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm tracking-wide transition-all duration-200 ${
-                  activeCategory === "automation"
+                  activeCategory === "cinema"
                     ? "bg-[#ede7df] text-[#1a1a1a] font-semibold shadow-xs"
                     : "text-white/80 hover:text-white font-light"
                 }`}
               >
-                Automation
+                Home Theatre
               </button>
 
-              {activeCategory !== "automation" && activeCategory !== "solar" && (
+              {activeCategory !== "cinema" && activeCategory !== "attendance" && (
                 <span className="h-3.5 w-px bg-white/15 mx-0.5" />
               )}
 
               <button
                 type="button"
-                onClick={() => setActiveCategory("solar")}
+                onClick={() => setActiveCategory("attendance")}
                 className={`px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm tracking-wide transition-all duration-200 ${
-                  activeCategory === "solar"
+                  activeCategory === "attendance"
                     ? "bg-[#ede7df] text-[#1a1a1a] font-semibold shadow-xs"
                     : "text-white/80 hover:text-white font-light"
                 }`}
               >
-                Solar Energy
+                Punching Machines
               </button>
             </div>
           </div>
@@ -142,11 +181,11 @@ export default function Hero() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
-                  activeCategory === "security"
-                    ? "Search 4K CCTV, biometrics, intercom..."
-                    : activeCategory === "automation"
-                    ? "Search sliding gates, smart lighting..."
-                    : "Search 5kW, 10kW rooftop solar plants..."
+                  activeCategory === "cctv"
+                    ? "Search 4-Channel CCTV kits, ColorVu cameras..."
+                    : activeCategory === "cinema"
+                    ? "Search 5.1.2 Dolby Atmos, 4K projectors..."
+                    : "Search face attendance, fingerprint punching..."
                 }
                 className="w-full bg-transparent text-white placeholder-white/40 text-xs sm:text-sm font-light focus:outline-none"
               />
@@ -163,25 +202,26 @@ export default function Hero() {
                 className="bg-transparent text-white/85 text-xs sm:text-sm font-light focus:outline-none appearance-none cursor-pointer pr-6 w-full md:w-auto"
               >
                 <option value="" className="bg-[#1a1614] text-white">System Type</option>
-                {activeCategory === "security" && (
+                {activeCategory === "cctv" && (
                   <>
-                    <option value="cctv" className="bg-[#1a1614] text-white">4K CCTV Cameras</option>
-                    <option value="intercom" className="bg-[#1a1614] text-white">IP Video Door Phone</option>
-                    <option value="access" className="bg-[#1a1614] text-white">Biometric Access</option>
-                    <option value="alarm" className="bg-[#1a1614] text-white">Intruder Alarms</option>
+                    <option value="4ch" className="bg-[#1a1614] text-white">4-Channel CCTV Kit</option>
+                    <option value="4k" className="bg-[#1a1614] text-white">4K ColorVu Cameras</option>
+                    <option value="nvr" className="bg-[#1a1614] text-white">8CH / 16CH NVR</option>
+                    <option value="vdp" className="bg-[#1a1614] text-white">Video Door Phone</option>
                   </>
                 )}
-                {activeCategory === "automation" && (
+                {activeCategory === "cinema" && (
                   <>
-                    <option value="gate" className="bg-[#1a1614] text-white">Sliding Gate Motors</option>
-                    <option value="barrier" className="bg-[#1a1614] text-white">Boom Barriers</option>
-                    <option value="home" className="bg-[#1a1614] text-white">Smart Touch Switches</option>
+                    <option value="512" className="bg-[#1a1614] text-white">5.1.2 Dolby Atmos</option>
+                    <option value="71" className="bg-[#1a1614] text-white">7.1 Luxury Cinema</option>
+                    <option value="proj" className="bg-[#1a1614] text-white">4K Laser Projector</option>
                   </>
                 )}
-                {activeCategory === "solar" && (
+                {activeCategory === "attendance" && (
                   <>
-                    <option value="solar-res" className="bg-[#1a1614] text-white">Residential 3kW-10kW</option>
-                    <option value="solar-comm" className="bg-[#1a1614] text-white">Commercial 25kW-100kW</option>
+                    <option value="face" className="bg-[#1a1614] text-white">Face Recognition Terminal</option>
+                    <option value="finger" className="bg-[#1a1614] text-white">Fingerprint Punching</option>
+                    <option value="rfid" className="bg-[#1a1614] text-white">RFID Time & Access</option>
                   </>
                 )}
               </select>
@@ -199,10 +239,10 @@ export default function Hero() {
                 className="bg-transparent text-white/85 text-xs sm:text-sm font-light focus:outline-none appearance-none cursor-pointer pr-6 w-full md:w-auto"
               >
                 <option value="" className="bg-[#1a1614] text-white">Sector</option>
-                <option value="villa" className="bg-[#1a1614] text-white">Luxury Villa</option>
-                <option value="commercial" className="bg-[#1a1614] text-white">Commercial</option>
-                <option value="industrial" className="bg-[#1a1614] text-white">Industrial</option>
-                <option value="community" className="bg-[#1a1614] text-white">Gated Society</option>
+                <option value="home" className="bg-[#1a1614] text-white">Home / Villa</option>
+                <option value="shop" className="bg-[#1a1614] text-white">Shop / Showroom</option>
+                <option value="office" className="bg-[#1a1614] text-white">Corporate Office</option>
+                <option value="clinic" className="bg-[#1a1614] text-white">Clinic / Institution</option>
               </select>
               <ChevronDown className="w-3.5 h-3.5 text-white/50 pointer-events-none absolute right-3 sm:right-4" strokeWidth={1.75} />
             </div>
@@ -216,7 +256,7 @@ export default function Hero() {
             </button>
           </form>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

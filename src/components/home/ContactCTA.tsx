@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Phone, MessageSquare } from "lucide-react";
 import Container from "@/components/common/Container";
 import EnquiryModal from "@/components/common/EnquiryModal";
+import { MotionFrame } from "@/components/common/MotionFrame";
 import { companyData } from "@/data/company";
 
 export default function ContactCTA() {
@@ -24,17 +25,17 @@ export default function ContactCTA() {
       </div>
 
       <Container size="wide" className="relative z-10">
-        <div className="coreo-glass-card rounded-[32px] p-8 sm:p-16 max-w-4xl mx-auto text-center shadow-2xl border border-white/15">
+        <MotionFrame variant="scale" className="coreo-glass-card rounded-[32px] p-8 sm:p-16 max-w-4xl mx-auto text-center shadow-2xl border border-white/15">
           <span className="text-xs uppercase font-medium tracking-[0.25em] text-[#7ac142] block mb-3">
             Get a Quote
           </span>
 
           <h2 className="text-3xl sm:text-5xl font-light text-white tracking-tight leading-tight">
-            Choreographing Your Total Property Security & Automation
+            Ready to Upgrade Your Security & Home Theatre?
           </h2>
 
           <p className="mt-4 text-xs sm:text-sm text-gray-300 max-w-xl mx-auto font-light leading-relaxed">
-            Whether you require high-definition 4K surveillance, automated gates, touch glass lighting, or a grid-tied rooftop solar power plant, our certified engineers are ready to assist.
+            Whether you need a complete 4-Channel CCTV package, a custom Dolby Atmos home theatre setup, or biometric attendance & punching machines, WinTech is ready to assist.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3.5 justify-center items-center">
@@ -67,13 +68,13 @@ export default function ContactCTA() {
               <span>WhatsApp Us</span>
             </a>
           </div>
-        </div>
+        </MotionFrame>
       </Container>
 
       <EnquiryModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        defaultSubject="General Security & Automation Consultation"
+        defaultSubject="CCTV, Home Theatre & Attendance Consultation"
         category="Quick Quote"
       />
     </section>

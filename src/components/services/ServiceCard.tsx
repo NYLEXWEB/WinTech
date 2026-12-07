@@ -105,7 +105,7 @@ export default function ServiceCard({
 
                 <a
                   href={`https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(
-                    `Hello D Technologies, I am interested in ${service.name}.`
+                    `Hello ${companyData.name}, I am interested in ${service.name}.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

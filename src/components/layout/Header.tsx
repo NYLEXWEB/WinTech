@@ -3,10 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import EnquiryModal from "@/components/common/EnquiryModal";
-import { companyData } from "@/data/company";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,8 +23,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHome = pathname === "/";
-
   return (
     <>
       <header
@@ -39,7 +36,7 @@ export default function Header() {
           {/* Brand Logo - Minimalist Clean Typography */}
           <Link href="/" className="group cursor-pointer flex items-center py-1">
             <span className="text-sm sm:text-base tracking-[0.25em] text-white font-light lowercase group-hover:text-[#7ac142] transition-colors">
-              d technologies
+              wintech
             </span>
           </Link>
 
@@ -83,38 +80,38 @@ export default function Header() {
                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-72 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="bg-[#151210]/95 backdrop-blur-2xl rounded-2xl p-2.5 border border-white/15 shadow-2xl space-y-1">
                     <Link
-                      href="/services/cctv-installation"
+                      href="/services/cctv-4ch-systems"
                       className="block p-2 rounded-xl hover:bg-white/10 text-white transition-colors"
                     >
-                      <div className="text-xs font-semibold text-white">4K CCTV Installation</div>
-                      <div className="text-[10px] text-gray-400">Night vision & AI perimeter analytics</div>
+                      <div className="text-xs font-semibold text-white">4-Channel CCTV Systems</div>
+                      <div className="text-[10px] text-gray-400">Turnkey 4CH HD/IP kits & mobile viewing</div>
                     </Link>
                     <Link
-                      href="/services/gate-automation"
+                      href="/services/home-theatre-packages"
                       className="block p-2 rounded-xl hover:bg-white/10 text-white transition-colors"
                     >
-                      <div className="text-xs font-semibold text-white">Gate Automation</div>
-                      <div className="text-[10px] text-gray-400">Italian sliding & swing gate motors</div>
+                      <div className="text-xs font-semibold text-white">Home Theatre Packages</div>
+                      <div className="text-[10px] text-gray-400">5.1 / 7.1 Dolby Atmos & 4K projectors</div>
                     </Link>
                     <Link
-                      href="/services/home-automation"
+                      href="/services/biometric-attendance-machines"
                       className="block p-2 rounded-xl hover:bg-white/10 text-white transition-colors"
                     >
-                      <div className="text-xs font-semibold text-white">Home Automation</div>
-                      <div className="text-[10px] text-gray-400">Touch glass panels & smart living</div>
+                      <div className="text-xs font-semibold text-white">Attendance & Punching Machines</div>
+                      <div className="text-[10px] text-gray-400">Face, fingerprint & payroll integration</div>
                     </Link>
                     <Link
-                      href="/services/solar-power-plants"
+                      href="/services/intercom-systems"
                       className="block p-2 rounded-xl hover:bg-white/10 text-white transition-colors"
                     >
-                      <div className="text-xs font-semibold text-white">Grid-Tied Solar Power</div>
-                      <div className="text-[10px] text-gray-400">Rooftop net metering plants</div>
+                      <div className="text-xs font-semibold text-white">Video Door Phones & Alarms</div>
+                      <div className="text-[10px] text-gray-400">Smart intercoms & shutter security</div>
                     </Link>
                     <Link
                       href="/services"
                       className="block p-2 rounded-xl bg-white/5 hover:bg-[#7ac142] text-center text-xs font-semibold text-white transition-colors mt-1"
                     >
-                      View All 7 Solutions →
+                      View All Solutions →
                     </Link>
                   </div>
                 </div>
@@ -141,34 +138,34 @@ export default function Header() {
                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="bg-[#151210]/95 backdrop-blur-2xl rounded-2xl p-2.5 border border-white/15 shadow-2xl space-y-1">
                     <Link
+                      href="/products?category=4ch-cctv-systems"
+                      className="block p-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white transition-colors"
+                    >
+                      4-Channel CCTV Kits
+                    </Link>
+                    <Link
+                      href="/products?category=home-theatre-packages"
+                      className="block p-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white transition-colors"
+                    >
+                      Home Theatre Packages
+                    </Link>
+                    <Link
+                      href="/products?category=attendance-machines"
+                      className="block p-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white transition-colors"
+                    >
+                      Attendance & Punching Machines
+                    </Link>
+                    <Link
                       href="/products?category=cctv-cameras"
                       className="block p-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white transition-colors"
                     >
-                      4K CCTV Cameras
-                    </Link>
-                    <Link
-                      href="/products?category=gate-automation-equipment"
-                      className="block p-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white transition-colors"
-                    >
-                      Gate Motors & Barriers
-                    </Link>
-                    <Link
-                      href="/products?category=home-automation-devices"
-                      className="block p-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white transition-colors"
-                    >
-                      Smart Touch Switches
-                    </Link>
-                    <Link
-                      href="/products?category=solar-panels"
-                      className="block p-2 rounded-xl hover:bg-white/10 text-xs font-medium text-white transition-colors"
-                    >
-                      Mono Solar Panels & Inverters
+                      4K CCTV Cameras & NVRs
                     </Link>
                     <Link
                       href="/products"
                       className="block p-2 rounded-xl bg-white/5 hover:bg-[#7ac142] text-center text-xs font-semibold text-white transition-colors mt-1"
                     >
-                      All Hardware Catalogue →
+                      All Products Catalogue →
                     </Link>
                   </div>
                 </div>

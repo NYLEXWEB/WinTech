@@ -3,16 +3,17 @@
 import React from "react";
 import Image from "next/image";
 import Container from "@/components/common/Container";
+import { MotionFrame } from "@/components/common/MotionFrame";
 import { brandsData } from "@/data/brands";
 
 export default function BrandsSection() {
   // Split brands into two distinct sets for dual-row dynamic marquee
-  const row1 = brandsData.slice(0, 6);
-  const row2 = brandsData.slice(6, 12);
+  const row1 = brandsData.slice(0, 4);
+  const row2 = brandsData.slice(4, 8);
 
   // Duplicate for seamless 100% infinite CSS loop
-  const marqueeRow1 = [...row1, ...row1, ...row1];
-  const marqueeRow2 = [...row2, ...row2, ...row2];
+  const marqueeRow1 = [...row1, ...row1, ...row1, ...row1];
+  const marqueeRow2 = [...row2, ...row2, ...row2, ...row2];
 
   return (
     <section className="py-20 sm:py-24 bg-white border-t border-gray-100 relative overflow-hidden">
@@ -21,7 +22,7 @@ export default function BrandsSection() {
 
       <Container size="wide" className="relative z-10 mb-12">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto">
+        <MotionFrame variant="rise" className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#f0f9eb] text-[#588e2c] border border-[#7ac142]/30 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-[#7ac142]" />
             Global Partnerships
@@ -30,9 +31,9 @@ export default function BrandsSection() {
             Technology Brands & Partners
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-3 font-light leading-relaxed max-w-2xl mx-auto">
-            Authorized direct integration with premier international manufacturers of surveillance, access control, automation, and solar systems.
+            Authorized supply and installation partnerships with leading global manufacturers in CCTV surveillance, biometric attendance, and home cinema audio.
           </p>
-        </div>
+        </MotionFrame>
       </Container>
 
       {/* Infinite Horizontal Loop Marquee Track (Pure Logos Only - No Extra Writings) */}

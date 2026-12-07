@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Maximize2, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 import { galleryData, galleryCategories, GalleryItem } from "@/data/gallery";
 import Lightbox from "./Lightbox";
 
@@ -52,9 +53,12 @@ export default function GalleryGrid() {
 
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {filteredItems.map((item) => (
-          <div
-            key={item.id}
+        {filteredItems.map((item, idx) => (
+          <motion.div
+            key={`${activeCategory}-${item.id}`}
+            initial={{ opacity: 0, clipPath: "inset(10% 0% 0% 0% round 16px)", scale: 1.03 }}
+            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)", scale: 1 }}
+            transition={{ duration: 0.6, delay: Math.min(idx * 0.06, 0.3), ease: [0.22, 1, 0.36, 1] }}
             onClick={() => setSelectedItem(item)}
             className="group relative aspect-4/3 rounded-2xl overflow-hidden bg-gray-100 cursor-pointer shadow-xs hover:shadow-xl transition-all duration-300"
           >
@@ -88,7 +92,7 @@ export default function GalleryGrid() {
               <span className="truncate pr-3 text-base sm:text-lg font-light tracking-wide text-white drop-shadow-sm">{item.title}</span>
               <span className="shrink-0 text-white/90 font-light text-xs sm:text-sm tracking-[0.15em] uppercase">{item.location}</span>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 

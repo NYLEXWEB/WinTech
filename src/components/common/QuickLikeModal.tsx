@@ -39,7 +39,7 @@ export default function QuickLikeModal({
 
   const handleWhatsApp = () => {
     const text = encodeURIComponent(
-      `Hello D Technologies, I liked "${itemName}" (${itemCategory}) on your website. Please share specifications and quotation.`
+      `Hello ${companyData.name}, I liked "${itemName}" (${itemCategory}) on your website. Please share specifications and quotation.`
     );
     window.open(`https://wa.me/${companyData.whatsappNumber}?text=${text}`, "_blank");
   };

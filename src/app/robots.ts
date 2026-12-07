@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://dtechnologies.in/sitemap.xml",
+    sitemap: "https://wintechsystems.in/sitemap.xml",
   };
 }

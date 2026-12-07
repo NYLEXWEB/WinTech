@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Star, CheckCircle2, PenLine, ExternalLink } from "lucide-react";
 import Container from "@/components/common/Container";
+import { MotionFrame, MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionFrame";
 import { testimonialsData } from "@/data/testimonials";
 import { companyData } from "@/data/company";
 import WriteReviewModal from "@/components/common/WriteReviewModal";
@@ -15,7 +16,7 @@ export default function Testimonials() {
     <section className="py-20 sm:py-24 bg-white border-t border-gray-100 relative overflow-hidden">
       <Container size="wide">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <MotionFrame variant="rise" className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-2xs mb-4">
             {/* Google 4-Color G Logo */}
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -47,10 +48,10 @@ export default function Testimonials() {
           <p className="text-xs sm:text-sm text-gray-500 mt-3 font-light max-w-xl mx-auto leading-relaxed">
             Authentic feedback from verified homeowners, gated societies, and commercial enterprises.
           </p>
-        </div>
+        </MotionFrame>
 
         {/* Minimalistic Google Summary & "Write a Review" Bar */}
-        <div className="max-w-4xl mx-auto mb-12 p-4 sm:p-5 rounded-[24px] bg-[#fafafa] border border-gray-150 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <MotionFrame variant="scale" delay={0.08} className="max-w-4xl mx-auto mb-12 p-4 sm:p-5 rounded-[24px] bg-[#fafafa] border border-gray-150 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-center sm:text-left">
             {/* Google G Emblem */}
             <div className="w-12 h-12 rounded-2xl bg-white border border-gray-200 shadow-xs flex items-center justify-center shrink-0">
@@ -89,7 +90,7 @@ export default function Testimonials() {
                 </span>
               </div>
               <p className="text-xs text-gray-500 font-light mt-0.5">
-                Based on <span className="font-medium text-gray-700">{companyData.stats.reviewsCount}+ verified Google reviews</span>
+                Based on <span className="font-medium text-gray-700">{companyData.stats.reviewsCount} verified Google reviews</span>
               </p>
             </div>
           </div>
@@ -104,13 +105,14 @@ export default function Testimonials() {
               <span>Write a Review</span>
             </button>
           </div>
-        </div>
+        </MotionFrame>
 
         {/* Minimalistic Google Review Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <MotionStaggerGrid staggerDelay={0.07} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonialsData.map((item) => (
-            <div
+            <MotionStaggerItem
               key={item.id}
+              variant="rise"
               className="p-6 sm:p-7 rounded-[26px] bg-white border border-gray-150 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:border-[#4285F4]/30"
             >
               <div>
@@ -189,9 +191,9 @@ export default function Testimonials() {
                   Verified
                 </span>
               </div>
-            </div>
+            </MotionStaggerItem>
           ))}
-        </div>
+        </MotionStaggerGrid>
       </Container>
 
       {/* Interactive Write Google Review Modal */}

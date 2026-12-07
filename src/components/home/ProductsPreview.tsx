@@ -6,6 +6,7 @@ import Container from "@/components/common/Container";
 import ProductCard from "@/components/products/ProductCard";
 import ProductDetailsModal from "@/components/products/ProductDetails";
 import EnquiryModal from "@/components/common/EnquiryModal";
+import { MotionFrame, MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionFrame";
 import { productsData, ProductItem } from "@/data/products";
 
 export default function ProductsPreview() {
@@ -16,13 +17,13 @@ export default function ProductsPreview() {
     <section className="py-20 bg-white border-t border-gray-100">
       <Container size="wide">
         {/* Section Header (Exact Coreo typography & button layout) */}
-        <div className="flex items-center justify-between mb-8 sm:mb-12">
+        <MotionFrame variant="slide-left" className="flex items-center justify-between mb-8 sm:mb-12">
           <div>
             <h2 className="text-3xl sm:text-5xl font-light text-[#1a1a1a] tracking-tight">
               Hardware Catalogue
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-2 font-light">
-              Enterprise 4K cameras, network recorders, Italian gate motors, and Tier-1 solar modules.
+              4-Channel CCTV complete kits, 5.1/7.1 home theatre speaker packages, face attendance markers & 4K cameras.
             </p>
           </div>
 
@@ -32,20 +33,20 @@ export default function ProductsPreview() {
           >
             Explore Catalogue
           </Link>
-        </div>
+        </MotionFrame>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Products Grid with Lens Focus Frame Stagger */}
+        <MotionStaggerGrid staggerDelay={0.1} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {productsData.slice(0, 4).map((product) => (
-            <div key={product.id}>
+            <MotionStaggerItem key={product.id} variant="focus">
               <ProductCard
                 product={product}
                 onSelect={(p) => setSelectedProduct(p)}
                 onEnquire={(p) => setEnquiryProduct(p)}
               />
-            </div>
+            </MotionStaggerItem>
           ))}
-        </div>
+        </MotionStaggerGrid>
 
         {/* Mobile View All */}
         <div className="mt-8 text-center sm:hidden">

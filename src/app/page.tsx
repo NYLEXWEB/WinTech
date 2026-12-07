@@ -17,7 +17,7 @@ export default function HomePage() {
       {/* 01. Hero Section */}
       <Hero />
 
-      {/* 02. About D Technologies */}
+      {/* 02. About WinTech */}
       <AboutPreview />
 
       {/* 03. Featured Services */}

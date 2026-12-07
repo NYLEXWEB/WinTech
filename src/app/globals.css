@@ -21,8 +21,11 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
 }
 
 body {

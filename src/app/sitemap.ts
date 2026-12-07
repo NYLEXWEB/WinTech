@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { servicesData } from "@/data/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://dtechnologies.in";
+  const baseUrl = "https://wintechsystems.in";
 
   const staticPages: MetadataRoute.Sitemap = [
     {

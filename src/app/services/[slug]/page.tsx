@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Service Not Found" };
   }
   return {
-    title: `${service.name} | D TECHNOLOGIES`,
+    title: `${service.name} | WinTech`,
     description: service.shortDescription,
   };
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Container from "@/components/common/Container";
 import ServiceCard from "@/components/services/ServiceCard";
 import EnquiryModal from "@/components/common/EnquiryModal";
+import { MotionFrame, MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionFrame";
 import { servicesData } from "@/data/services";
 
 export default function ServicesPreview() {
@@ -14,13 +15,13 @@ export default function ServicesPreview() {
     <section className="py-20 bg-white border-t border-gray-100">
       <Container size="wide">
         {/* Section Header (Exact Coreo typography & button layout) */}
-        <div className="flex items-center justify-between mb-8 sm:mb-12">
+        <MotionFrame variant="rise" className="flex items-center justify-between mb-8 sm:mb-12">
           <div>
             <h2 className="text-3xl sm:text-5xl font-light text-[#1a1a1a] tracking-tight">
               Featured Services
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-2 font-light">
-              End-to-end electronic security, smart home automation, and on-grid solar power plants.
+              4-Channel CCTV security systems, Dolby Atmos home theatre packages, and biometric punching machines.
             </p>
           </div>
 
@@ -30,18 +31,20 @@ export default function ServicesPreview() {
           >
             Explore Services
           </Link>
-        </div>
+        </MotionFrame>
 
-        {/* Solutions Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {servicesData.slice(0, 6).map((service) => (
-            <div key={service.id}>
-              <ServiceCard
-                service={service}
-                onEnquire={(name) => setSelectedService(name)}
-              />
-            </div>
-          ))}
+        {/* Solutions Grid with 3D Card-Tilt Stagger */}
+        <div style={{ perspective: "1200px" }}>
+          <MotionStaggerGrid staggerDelay={0.09} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {servicesData.slice(0, 6).map((service) => (
+              <MotionStaggerItem key={service.id} variant="card-tilt">
+                <ServiceCard
+                  service={service}
+                  onEnquire={(name) => setSelectedService(name)}
+                />
+              </MotionStaggerItem>
+            ))}
+          </MotionStaggerGrid>
         </div>
 
         {/* Mobile View All */}
@@ -50,7 +53,7 @@ export default function ServicesPreview() {
             href="/services"
             className="px-6 py-2.5 rounded-full border border-gray-400 hover:border-black text-xs font-medium text-gray-800 transition-colors inline-block"
           >
-            Explore All 7 Solutions
+            Explore All Solutions
           </Link>
         </div>
       </Container>

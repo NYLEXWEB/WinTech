@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import Container from "@/components/common/Container";
+import { MotionFrame } from "@/components/common/MotionFrame";
 
 interface PageBannerProps {
   title: string;
@@ -28,6 +29,7 @@ export default function PageBanner({
       <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-[#0d0e10]/80 to-[#0d0e10]" />
 
       <Container size="wide" className="relative z-10">
+        <MotionFrame variant="rise">
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-2 text-xs text-gray-400 mb-4 font-light" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-white transition-colors">
@@ -62,6 +64,7 @@ export default function PageBanner({
             {subtitle}
           </p>
         )}
+        </MotionFrame>
       </Container>
     </div>
   );

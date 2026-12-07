@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { Search, Filter, ShieldCheck, Phone, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
 import Container from "@/components/common/Container";
 import PageBanner from "@/components/layout/PageBanner";
 import ProductCard from "@/components/products/ProductCard";
@@ -32,9 +33,9 @@ export default function ProductsPage() {
   return (
     <>
       <PageBanner
-        title="Hardware & Component Catalogue"
-        subtitle="Explore verified enterprise surveillance cameras, network video recorders, Italian gate motors, and Tier-1 solar modules."
-        badge="Direct OEM Hardware"
+        title="CCTV Systems, Home Theatres & Attendance Products"
+        subtitle="Explore turnkey 4-Channel CCTV kits, 5.1/7.1 Dolby Atmos speaker packages, face attendance markers & 4K ColorVu cameras."
+        badge="WinTech Showroom"
         breadcrumbs={[{ label: "Products" }]}
         bgImage="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1600&q=80"
       />
@@ -48,7 +49,7 @@ export default function ProductsPage() {
               <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search cameras, motors, solar..."
+                placeholder="Search 4CH CCTV, home theatre, punching..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142]"
@@ -110,13 +111,19 @@ export default function ProductsPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onSelect={(p) => setSelectedProduct(p)}
-                  onEnquire={(p) => setEnquiryProduct(p)}
-                />
+              {filteredProducts.map((product, idx) => (
+                <motion.div
+                  key={`${selectedCategory}-${product.id}`}
+                  initial={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                  transition={{ duration: 0.55, delay: Math.min(idx * 0.06, 0.3), ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <ProductCard
+                    product={product}
+                    onSelect={(p) => setSelectedProduct(p)}
+                    onEnquire={(p) => setEnquiryProduct(p)}
+                  />
+                </motion.div>
               ))}
             </div>
           )}
@@ -130,7 +137,7 @@ export default function ProductsPage() {
             Note on Commercial Availability & Project Pricing
           </p>
           <p>
-            D Technologies provides turnkey supply-and-installation bundles. Individual component prices may vary depending on project scale, cabling distances, mounting hardware, and state electricity board regulations.
+            WinTech provides complete product-and-installation packages tailored for homes, retail shops, offices, and commercial spaces. Contact us on call or WhatsApp for exact package pricing and demo options.
           </p>
         </Container>
       </section>

@@ -6,20 +6,20 @@ import GalleryGrid from "@/components/gallery/GalleryGrid";
 import ContactCTA from "@/components/home/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "Installation Gallery | D TECHNOLOGIES",
+  title: "Installation & Home Theatre Gallery | WinTech",
   description:
-    "Browse real-world project photographs of CCTV installations, biometric turnstiles, Italian sliding gate motors, smart home switchboards, and rooftop solar arrays.",
+    "Browse real installations of 4-Channel CCTV camera packages, custom 5.1/7.1 Home Theatre lounges, and biometric punching & attendance machines by WinTech.",
 };
 
 export default function GalleryPage() {
   return (
     <>
       <PageBanner
-        title="Project Workmanship & Field Gallery"
-        subtitle="Explore verified photographs from our installations across luxury villas, corporate office parks, and industrial plants."
-        badge="Real Installations"
+        title="CCTV, Home Theatre & Office Installations Gallery"
+        subtitle="Explore photographs showcasing our 4-channel CCTV systems, luxury home cinema speaker setups, and office punching terminals."
+        badge="WinTech Showcase"
         breadcrumbs={[{ label: "Gallery" }]}
-        bgImage="/images/projects/project-tower.jpg"
+        bgImage="/images/services/service-home-theatre-v2.jpg"
       />
 
       <section className="py-20 bg-white">

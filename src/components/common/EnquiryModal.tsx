@@ -15,7 +15,7 @@ export default function EnquiryModal({
   isOpen,
   onClose,
   defaultSubject = "General Service & Product Enquiry",
-  category = "Security Systems",
+  category = "CCTV & Home Theatre",
 }: EnquiryModalProps) {
   const [formData, setFormData] = useState({
     name: "",
@@ -137,7 +137,7 @@ export default function EnquiryModal({
                   <input
                     type="tel"
                     required
-                    placeholder="+91 82817 23459"
+                    placeholder="+91 95263 XXXXX"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142]"
@@ -175,7 +175,7 @@ export default function EnquiryModal({
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Palakkad, Kerala"
+                    placeholder="e.g. Thodupuzha, Kerala"
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142]"
@@ -189,7 +189,7 @@ export default function EnquiryModal({
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="Tell us about the property, camera count, gate size, or solar capacity..."
+                  placeholder="Tell us about camera channels, room size for home theatre, or staff count..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142] resize-none"
@@ -217,7 +217,7 @@ export default function EnquiryModal({
 
           <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400 font-light">
             <span className="flex items-center gap-1.5">
-              <Phone className="w-3 h-3 text-[#7ac142]" /> +91 82817 23459
+              <Phone className="w-3 h-3 text-[#7ac142]" /> {companyData.phoneDisplay}
             </span>
             <span className="flex items-center gap-1.5">
               <Mail className="w-3 h-3 text-[#7ac142]" /> {companyData.salesEmail}

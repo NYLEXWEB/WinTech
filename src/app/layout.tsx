@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/common/WhatsAppButton";
+import SmoothScroll from "@/components/common/SmoothScroll";
 import { companyData } from "@/data/company";
 
 const montserrat = Montserrat({
@@ -22,28 +23,28 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: "D TECHNOLOGIES | Electronic Security, Home Automation & Solar Energy Systems",
-    template: "%s | D TECHNOLOGIES",
+    default: "WinTech | CCTV Systems, Home Theatre Packages & Biometric Attendance Machines",
+    template: "%s | WinTech",
   },
   description:
-    "Leading technology systems integrator in South India specializing in 4K CCTV surveillance, IP video door phones, biometric access control, gate automation, smart home automation, and on-grid rooftop solar power plants.",
+    "WinTech (4.6★ Google Rated) specializes in 4-Channel CCTV Systems, HD/4K surveillance cameras, custom 5.1/7.1 Dolby Atmos Home Theatre packages, and biometric punching & attendance machines.",
   keywords: [
-    "CCTV Camera Installation Palakkad",
-    "Security Systems Kerala",
-    "Home Automation Kerala",
-    "Gate Automation Motors",
-    "Biometric Access Control",
-    "Grid Tied Solar Power Plants",
-    "Video Door Phone Intercom",
-    "D Technologies",
+    "WinTech Thodupuzha",
+    "CCTV Camera Installation Thodupuzha",
+    "4 Channel CCTV Package",
+    "Home Theatre Packages Kerala",
+    "Biometric Punching Machine",
+    "Attendance Marking Systems",
+    "Dolby Atmos Home Cinema",
+    "Video Door Phone",
   ],
-  authors: [{ name: "D Technologies Team" }],
+  authors: [{ name: "WinTech Team" }],
   openGraph: {
-    title: "D TECHNOLOGIES – Security, Automation & Solar Solutions",
+    title: "WinTech – CCTV Systems, Home Theatre Packages & Attendance Machines",
     description:
-      "Enterprise electronic security, Italian gate motors, luxury smart home automation, and rooftop solar power plants.",
-    url: "https://dtechnologies.in",
-    siteName: "D Technologies",
+      "Turnkey 4-Channel CCTV security kits, custom Home Theatre cinema setups, and biometric fingerprint & face attendance terminals.",
+    url: "https://wintechsystems.in",
+    siteName: "WinTech",
     locale: "en_US",
     type: "website",
   },
@@ -62,9 +63,14 @@ export default function RootLayout({
     "@type": "LocalBusiness",
     "name": companyData.name,
     "legalName": companyData.legalName,
-    "url": "https://dtechnologies.in",
+    "url": "https://wintechsystems.in",
     "telephone": companyData.phone,
     "email": companyData.email,
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": companyData.stats.rating.toString(),
+      "reviewCount": companyData.stats.reviewsCount.toString(),
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": companyData.address.street,
@@ -81,15 +87,9 @@ export default function RootLayout({
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "19:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Saturday"],
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         "opens": "09:30",
-        "closes": "17:30",
+        "closes": "19:30",
       },
     ],
     "priceRange": "$$",
@@ -104,10 +104,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-white text-gray-900 selection:bg-[#7ac142] selection:text-white">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <SmoothScroll>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </SmoothScroll>
       </body>
     </html>
   );

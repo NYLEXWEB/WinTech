@@ -1,6 +1,7 @@
 import React from "react";
 import { MapPin, Navigation, Phone, Clock } from "lucide-react";
 import Container from "@/components/common/Container";
+import { MotionFrame } from "@/components/common/MotionFrame";
 import { companyData } from "@/data/company";
 
 export default function GoogleMap() {
@@ -8,7 +9,7 @@ export default function GoogleMap() {
     <section className="py-20 bg-white border-t border-gray-100">
       <Container size="wide">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <MotionFrame variant="rise" className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-xs uppercase font-medium tracking-[0.2em] text-[#7ac142] block mb-2">
             Experience Center
           </span>
@@ -16,12 +17,12 @@ export default function GoogleMap() {
             Visit Our Live Demonstration Studio
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-2 font-light">
-            Interact with live working 4K CCTV feeds, biometric facial recognition speedgates, smart touch switches, and solar inverters.
+            Experience 4-Channel & 4K CCTV feeds, audition Dolby Atmos home theatre sound, and test biometric face punching machines live.
           </p>
-        </div>
+        </MotionFrame>
 
         {/* Studio & Map Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[28px] overflow-hidden border border-gray-100 shadow-xl bg-white">
+        <MotionFrame variant="focus" delay={0.08} className="grid grid-cols-1 lg:grid-cols-12 rounded-[28px] overflow-hidden border border-gray-100 shadow-xl bg-white">
           {/* Left Column: Office Details */}
           <div className="lg:col-span-5 p-8 sm:p-10 bg-[#0d0e10] text-white flex flex-col justify-between">
             <div className="space-y-6">
@@ -46,7 +47,9 @@ export default function GoogleMap() {
                   <Phone className="w-4 h-4 text-[#7ac142] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-medium text-white block mb-0.5">Phone Lines</span>
-                    <span>{companyData.phoneDisplay} / {companyData.alternatePhone}</span>
+                    <a href={`tel:${companyData.phone}`} className="hover:text-[#7ac142] transition-colors">
+                      {companyData.phoneDisplay}
+                    </a>
                   </div>
                 </div>
 
@@ -84,11 +87,11 @@ export default function GoogleMap() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="D Technologies Headquarters & Experience Studio Location"
+              title="WinTech Showroom & Experience Studio Location"
               className="w-full h-full"
             />
           </div>
-        </div>
+        </MotionFrame>
       </Container>
     </section>
   );

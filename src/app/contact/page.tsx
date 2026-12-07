@@ -23,7 +23,7 @@ export default function ContactPage() {
     name: "",
     phone: "",
     email: "",
-    serviceType: "CCTV Camera Installation",
+    serviceType: "4-Channel CCTV Systems",
     propertyType: "Residential Villa",
     location: "",
     message: "",
@@ -52,8 +52,8 @@ export default function ContactPage() {
   return (
     <>
       <PageBanner
-        title="Connect With Our Engineering Team"
-        subtitle="Schedule a free technical on-site survey, request bespoke system quotations, or speak with our solutions architects."
+        title="Connect With the WinTech Team"
+        subtitle="Enquire about 4-Channel CCTV kits, schedule a Home Theatre demo, or get pricing for biometric attendance & punching machines."
         badge="Direct Consultation"
         breadcrumbs={[{ label: "Contact" }]}
         bgImage="/images/projects/project-commercial.jpg"
@@ -69,10 +69,10 @@ export default function ContactPage() {
                   Get In Touch
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-light text-[#1a1a1a] tracking-tight leading-tight">
-                  We Are Ready to Secure & Automate Your Property
+                  Ready to Upgrade Security, Audio & Staff Attendance
                 </h2>
                 <p className="mt-3 text-xs sm:text-sm text-gray-500 font-light leading-relaxed">
-                  Have questions about camera placement, gate motor tonnage, smart lighting switches, or solar net metering? Reach out via direct call, WhatsApp, or email.
+                  Have questions about 4-channel CCTV camera packages, home theatre speaker calibration, or biometric punching machines? Reach out via direct call, WhatsApp, or this form.
                 </p>
               </div>
 
@@ -93,12 +93,7 @@ export default function ContactPage() {
                     >
                       {companyData.phoneDisplay}
                     </a>
-                    <a
-                      href={`tel:${companyData.alternatePhone}`}
-                      className="text-xs text-gray-600 hover:text-[#7ac142] transition-colors block"
-                    >
-                      Alt: {companyData.alternatePhone}
-                    </a>
+                    <span className="text-xs text-gray-500 block">Direct Call & WhatsApp Enquiry</span>
                   </div>
                 </div>
 
@@ -241,7 +236,7 @@ export default function ContactPage() {
                       <input
                         type="tel"
                         required
-                        placeholder="+91 98765 XXXXX"
+                        placeholder="+91 95263 XXXXX"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142]"
@@ -269,7 +264,7 @@ export default function ContactPage() {
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Palakkad / Coimbatore / Kochi"
+                        placeholder="e.g. Thodupuzha / Muvattupuzha"
                         value={formData.location}
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142]"
@@ -287,14 +282,12 @@ export default function ContactPage() {
                         onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142] bg-white"
                       >
-                        <option value="CCTV Camera Installation">4K CCTV Camera Installation</option>
-                        <option value="Gate Automation">Sliding / Swing Gate Automation</option>
-                        <option value="Home Automation">Smart Home Automation & Lighting</option>
-                        <option value="Grid-Tied Solar Power">Grid-Tied Solar Power Plant</option>
-                        <option value="Intercom Systems">IP Video Door Phone Intercom</option>
-                        <option value="Access Control">Biometric Access & Attendance</option>
-                        <option value="Electronic Security">Intruder & Perimeter Alarms</option>
-                        <option value="Full Villa Integration">Full Villa Technology Integration</option>
+                        <option value="4-Channel CCTV Systems">4-Channel CCTV System Package</option>
+                        <option value="HD & 4K IP Surveillance">HD & 4K IP CCTV Installation</option>
+                        <option value="Home Theatre Packages">Home Theatre Package (5.1 / 7.1)</option>
+                        <option value="Attendance & Punching Machines">Biometric Attendance & Punching Machine</option>
+                        <option value="Video Door Phones & Intercom">Video Door Phone & Intercom</option>
+                        <option value="Door Access & Alarm Security">Door Access & Intruder Alarms</option>
                       </select>
                     </div>
 
@@ -322,7 +315,7 @@ export default function ContactPage() {
                     </label>
                     <textarea
                       rows={3}
-                      placeholder="Describe number of cameras, gate weight, approximate roof area, or target timeline..."
+                      placeholder="Describe camera channels (4CH/8CH), room size for home theatre, or staff headcount..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#7ac142] focus:ring-1 focus:ring-[#7ac142]"
@@ -349,9 +342,9 @@ export default function ContactPage() {
       <section id="locations" className="py-20 bg-[#f8f9fa] border-t border-gray-100">
         <Container>
           <SectionHeading
-            badge="South India Branches"
-            title="Our Regional Offices & Service Belts"
-            subtitle="Rapid 4-hour technical response fleet operating across Tamil Nadu."
+            badge="Showroom & Coverage"
+            title="WinTech Service Coverage"
+            subtitle="Fast on-site installations across residential villas, retail shops, clinics, and commercial offices."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -394,7 +387,7 @@ export default function ContactPage() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="D Technologies Headquarters & Experience Studio Location"
+              title="WinTech Showroom Location"
             />
           </div>
         </Container>

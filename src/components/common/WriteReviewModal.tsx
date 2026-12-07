@@ -73,7 +73,7 @@ export default function WriteReviewModal({
               Write a Google Review
             </h3>
             <p className="text-xs text-gray-500 font-light">
-              D Technologies • Verified Business Profile
+              {companyData.name} • Verified Business Profile ({companyData.stats.rating.toFixed(1)}★ / {companyData.stats.reviewsCount} Reviews)
             </p>
           </div>
         </div>
@@ -153,13 +153,12 @@ export default function WriteReviewModal({
                   onChange={(e) => setService(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#4285F4] bg-white cursor-pointer"
                 >
-                  <option value="CCTV Camera Installation">4K CCTV Camera Installation</option>
-                  <option value="Gate Automation">Italian Sliding Gate Automation</option>
-                  <option value="Home Automation">Smart Home Automation & Touch Switches</option>
-                  <option value="Solar Energy">Grid-Tied Rooftop Solar Plant</option>
-                  <option value="Intercom Systems">IP Video Door Phone & Intercom</option>
-                  <option value="Access Control">Biometric Face & Access Control</option>
-                  <option value="Electronic Security">Intruder Alarms & Perimeter Security</option>
+                  <option value="4-Channel CCTV Systems">4-Channel CCTV Systems</option>
+                  <option value="HD & 4K IP Surveillance">HD & 4K IP CCTV Installation</option>
+                  <option value="Home Theatre Packages">Home Theatre Packages (5.1 / 7.1)</option>
+                  <option value="Attendance & Punching Machines">Attendance & Punching Machines</option>
+                  <option value="Video Door Phones & Intercom">Video Door Phone & Intercom</option>
+                  <option value="Door Access & Alarm Security">Door Access & Alarm Security</option>
                 </select>
               </div>
 
@@ -170,7 +169,7 @@ export default function WriteReviewModal({
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="Share details of your experience with D Technologies..."
+                  placeholder={`Share details of your experience with ${companyData.name}...`}
                   value={review}
                   onChange={(e) => setReview(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#4285F4] focus:ring-1 focus:ring-[#4285F4] resize-none"

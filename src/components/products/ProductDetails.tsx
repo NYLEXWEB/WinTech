@@ -21,7 +21,7 @@ export default function ProductDetailsModal({
 
   const handleWhatsApp = () => {
     const text = encodeURIComponent(
-      `Hello D Technologies, I am inquiring about "${product.name}" (${product.brand} - ${product.category}). Please share pricing and technical datasheet.`
+      `Hello ${companyData.name}, I am inquiring about "${product.name}" (${product.brand} - ${product.category}). Please share pricing and availability.`
     );
     window.open(`https://wa.me/${companyData.whatsappNumber}?text=${text}`, "_blank");
   };
@@ -55,7 +55,7 @@ export default function ProductDetailsModal({
         </div>
 
         {/* Modal Scrollable Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div data-lenis-prevent className="p-6 sm:p-8 overflow-y-auto space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
             {/* Image with high-end rounded corners */}
             <div className="relative aspect-4/3 rounded-[24px] overflow-hidden bg-gray-50 border border-gray-150 shadow-inner">

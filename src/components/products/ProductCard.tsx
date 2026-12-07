@@ -107,7 +107,7 @@ export default function ProductCard({
 
                 <a
                   href={`https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(
-                    `Hello D Technologies, I am interested in ${product.name} (${product.brand}).`
+                    `Hello ${companyData.name}, I am interested in ${product.name} (${product.brand}).`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -1,44 +1,46 @@
 import React from "react";
-import { ShieldCheck, Award, Wrench, Clock, Headphones, Zap } from "lucide-react";
+import { ShieldCheck, Award, Wrench, Clock, Headphones, Volume2 } from "lucide-react";
 import Container from "@/components/common/Container";
+import { MotionFrame, MotionStaggerGrid, MotionStaggerItem } from "@/components/common/MotionFrame";
+import { companyData } from "@/data/company";
 
 export default function WhyChooseUs() {
   const reasons = [
     {
       icon: ShieldCheck,
-      title: "100% OEM Direct Hardware",
+      title: "Genuine OEM Surveillance Hardware",
       description:
-        "Authorized integrator for Hikvision, Dahua, Beninca, Somfy, and Tata Power Solar with genuine manufacturer warranties.",
+        "Authorized supply for Hikvision, Dahua, CP PLUS, and eSSL hardware backed by official manufacturer warranty.",
     },
     {
-      icon: Award,
-      title: "Zero-Compromise Engineering",
+      icon: Volume2,
+      title: "Tuned Acoustic Home Cinema",
       description:
-        "Rigorous concealed piping, weather-rated outdoor enclosures, surge suppressors, and clean rack dressing on every site.",
+        "Bespoke 5.1 & 7.1 Dolby Atmos speaker calibration and acoustic room setup tailored to your exact living or theatre hall.",
     },
     {
       icon: Wrench,
-      title: "Certified In-House Technicians",
+      title: "Concealed & Clean Installation",
       description:
-        "Our deployments are never sub-contracted. Our engineers undergo regular OEM factory certification and safety training.",
+        "Neat conduit piping, hidden speaker wiring, and tidy DVR/NVR box placement so your walls stay spotless.",
+    },
+    {
+      icon: Award,
+      title: `${companyData.stats.rating.toFixed(1)}★ Google Rated Trust (${companyData.stats.reviewsCount} Reviews)`,
+      description:
+        "Backed by dozens of verified 5-star reviews from homeowners, retail shops, offices, and institutions.",
     },
     {
       icon: Clock,
-      title: "4-Hour SLA Emergency Response",
+      title: "Ready Software & Mobile Setup",
       description:
-        "Rapid field technical fleet operating across Palakkad, Coimbatore, Thrissur, and key Kerala & Tamil Nadu regional corridors.",
-    },
-    {
-      icon: Zap,
-      title: "Turnkey Net Metering & Approvals",
-      description:
-        "End-to-end statutory approvals and bi-directional net metering installation handled smoothly with electricity boards.",
+        "Smartphone CCTV viewing apps and attendance Excel payroll software fully configured and demonstrated at handover.",
     },
     {
       icon: Headphones,
-      title: "Preventive AMC Protection Plans",
+      title: "Direct Call & WhatsApp Assistance",
       description:
-        "Quarterly health checks, optics cleaning, camera focus recalibration, and priority replacement guarantees.",
+        "Instant customer support via phone and WhatsApp for quotes, troubleshooting, and scheduled AMC service.",
     },
   ];
 
@@ -48,25 +50,26 @@ export default function WhyChooseUs() {
 
       <Container size="wide" className="relative z-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <MotionFrame variant="rise" className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-xs uppercase font-medium tracking-[0.2em] text-[#7ac142] block mb-2">
-            Why D Technologies
+            Why {companyData.name}
           </span>
           <h2 className="text-3xl sm:text-5xl font-light text-white tracking-tight">
-            Engineered for Precision & Enduring Peace of Mind
+            Trusted Security, Audio & Biometric Craftsmanship
           </h2>
           <p className="text-xs sm:text-sm text-gray-400 mt-3 font-light leading-relaxed">
-            We deliver the highest standards of hardware integrity, cabling craftsmanship, and responsive after-sales service.
+            Delivering verified hardware quality, transparent package pricing, and attentive after-sales service.
           </p>
-        </div>
+        </MotionFrame>
 
-        {/* 6 Coreo Glass Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* 6 Coreo Glass Cards with Scale Stagger */}
+        <MotionStaggerGrid staggerDelay={0.08} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {reasons.map((reason, idx) => {
             const Icon = reason.icon;
             return (
-              <div
+              <MotionStaggerItem
                 key={idx}
+                variant="scale"
                 className="coreo-glass-card rounded-[26px] p-8 hover:border-[#7ac142]/40 transition-all duration-300 group hover:-translate-y-1 shadow-xl flex flex-col justify-between"
               >
                 <div>
@@ -80,10 +83,10 @@ export default function WhyChooseUs() {
                     {reason.description}
                   </p>
                 </div>
-              </div>
+              </MotionStaggerItem>
             );
           })}
-        </div>
+        </MotionStaggerGrid>
       </Container>
     </section>
   );

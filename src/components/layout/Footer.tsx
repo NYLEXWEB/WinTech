@@ -16,7 +16,7 @@ export default function Footer() {
             {/* Clean Brand Typography */}
             <div className="flex items-center">
               <span className="text-base sm:text-lg tracking-[0.25em] text-white font-light lowercase">
-                d technologies
+                wintech
               </span>
             </div>
 
@@ -31,7 +31,9 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#7ac142] shrink-0" />
-                <span>{companyData.phoneDisplay} / {companyData.alternatePhone}</span>
+                <a href={`tel:${companyData.phone}`} className="hover:text-white transition-colors">
+                  {companyData.phoneDisplay}
+                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#7ac142] shrink-0" />
@@ -111,12 +113,12 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-light text-gray-500">
           <div>
-            © {new Date().getFullYear()} D Technologies. All rights reserved.
+            © {new Date().getFullYear()} {companyData.name}. All rights reserved.
           </div>
 
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 text-gray-400">
-              <CheckCircle className="w-3.5 h-3.5 text-[#7ac142]" /> ISO 9001:2015 Certified
+              <CheckCircle className="w-3.5 h-3.5 text-[#7ac142]" /> {companyData.stats.rating}★ Google Rated ({companyData.stats.reviewsCount} Reviews)
             </span>
             <Link href="/contact" className="hover:text-gray-300">
               Privacy

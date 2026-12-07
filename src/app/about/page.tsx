@@ -1,16 +1,12 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Metadata } from "next";
 import {
   ShieldCheck,
   Target,
   Eye,
   CheckCircle2,
-  Users,
   Award,
-  Zap,
-  ArrowRight,
   Compass,
   Layers,
   Wrench,
@@ -23,53 +19,53 @@ import ContactCTA from "@/components/home/ContactCTA";
 import { companyData } from "@/data/company";
 
 export const metadata: Metadata = {
-  title: "About Us | D TECHNOLOGIES",
+  title: "About Us | WinTech",
   description:
-    "Learn about D Technologies, South India's trusted systems integrator for 4K electronic security, smart home automation, Italian gate motors, and on-grid solar power plants.",
+    "Learn about WinTech (4.6★ Google Rated), specializing in 4-Channel CCTV Systems, Home Theatre Packages, and Biometric Punching & Attendance Machines.",
 };
 
 export default function AboutPage() {
   const approaches = [
     {
       step: "01",
-      title: "Comprehensive Site Survey",
+      title: "On-Site Inspection & Requirement Audit",
       description:
-        "Our engineers visit your property to evaluate physical sightlines, wiring pathways, shadow profiles for solar, and entry gate mechanical dynamics.",
+        "We visit your home, shop, or office to map CCTV camera angles, room acoustics for home theatre audio, and staff entry points.",
       icon: Compass,
     },
     {
       step: "02",
-      title: "Custom Engineering Architecture",
+      title: "Tailored Package Planning",
       description:
-        "We design detailed CAD layouts, network bandwidth calculations, power consumption schematics, and zero-blindspot coverage maps.",
+        "Choose clearly structured 4-Channel CCTV kits, 5.1/7.1 speaker layouts, and attendance capacity matched to your budget.",
       icon: Layers,
     },
     {
       step: "03",
-      title: "Direct OEM Sourcing",
+      title: "Genuine Branded Hardware",
       description:
-        "Every single hardware component is sourced directly from certified global brands (Hikvision, Dahua, Beninca, Somfy, Tata Power Solar).",
+        "Every camera, DVR/NVR, AV receiver, speaker pair, and punching terminal is OEM-verified with full serial warranty.",
       icon: ShieldCheck,
     },
     {
       step: "04",
-      title: "Clean Conduit & Cable Dressing",
+      title: "Concealed & Clean Installation",
       description:
-        "No exposed loose wires. Our in-house technicians execute concealed conduits, weather-rated outdoor junction boxes, and professional rack dressing.",
+        "Zero hanging messy cables. Our technicians run tidy PVC conduits, oxygen-free audio cables, and neat wall mounts.",
       icon: Wrench,
     },
     {
       step: "05",
-      title: "Testing, Certification & Handover",
+      title: "App Sync, Acoustic Tuning & Training",
       description:
-        "Rigorous stress-testing of alarms, battery backups, video bitrates, and motor limits. Complete user training on mobile apps and touchpads.",
+        "We calibrate room surround sound, configure mobile CCTV live viewing, and train your staff on attendance Excel exports.",
       icon: Award,
     },
     {
       step: "06",
-      title: "Proactive 24/7 AMC Support",
+      title: "Fast Call & WhatsApp Support",
       description:
-        "Continuous peace of mind with 4-hour emergency on-site response, regular lens cleaning, and firmware security updates.",
+        "Responsive troubleshooting, periodic health checkups, and reliable warranty replacement service.",
       icon: Clock,
     },
   ];
@@ -78,9 +74,9 @@ export default function AboutPage() {
     <>
       {/* Page Banner */}
       <PageBanner
-        title="Engineering Trust, Security & Sustainable Automation"
-        subtitle="D Technologies is dedicated to protecting families, securing high-value assets, and powering modern sustainable living across South India."
-        badge="About D Technologies"
+        title="Security, Sound & Biometric Solutions Under One Roof"
+        subtitle="WinTech combines 4-channel and HD surveillance, immersive home theatre packages, and precise workforce attendance systems with 4.6★ Google-rated service."
+        badge="About WinTech"
         breadcrumbs={[{ label: "About Us" }]}
         bgImage="/images/projects/project-commercial.jpg"
       />
@@ -95,36 +91,36 @@ export default function AboutPage() {
               </span>
 
               <h2 className="text-3xl sm:text-5xl font-light text-[#1a1a1a] tracking-tight leading-tight">
-                South India&apos;s Leading Specialist in Integrated Property Technologies
+                Your Trusted Partner for CCTV, Home Cinema & Attendance Hardware
               </h2>
 
               <p className="text-sm sm:text-base text-gray-600 font-light leading-relaxed">
-                Founded with engineering excellence, {companyData.name} has grown from a specialized security systems installer into a premier, multi-disciplinary technology integration firm. We bridge the gap between heavy-duty engineering and modern luxury convenience.
+                {companyData.name} is committed to making dependable security, theatre-grade home entertainment, and accurate staff attendance simple and accessible for homes, shops, clinics, and offices.
               </p>
 
               <p className="text-xs sm:text-sm text-gray-500 font-light leading-relaxed">
-                Unlike generic consumer retailers or fragmented contractors, we treat electronic security, automatic entrances, smart home ecosystems, and rooftop solar power as an unified, synchronized infrastructure.
+                Backed by a {companyData.stats.rating.toFixed(1)}★ rating and {companyData.stats.reviewsCount} verified customer reviews on Google, we deliver transparent packages with neat workmanship and friendly ongoing support.
               </p>
 
               {/* Stats Strip */}
               <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-100">
                 <div>
                   <div className="text-2xl sm:text-3xl font-extrabold text-[#7ac142]">
-                    {companyData.stats.yearsInBusiness}+
-                  </div>
-                  <div className="text-xs text-gray-500 font-medium mt-1">Years Operating</div>
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#7ac142]">
                     {companyData.stats.projectsCompleted}+
                   </div>
-                  <div className="text-xs text-gray-500 font-medium mt-1">Sites Delivered</div>
+                  <div className="text-xs text-gray-500 font-medium mt-1">Systems Installed</div>
                 </div>
                 <div>
                   <div className="text-2xl sm:text-3xl font-extrabold text-[#7ac142]">
-                    {companyData.stats.rating}★
+                    {companyData.stats.rating.toFixed(1)}★
                   </div>
-                  <div className="text-xs text-gray-500 font-medium mt-1">Client Rating</div>
+                  <div className="text-xs text-gray-500 font-medium mt-1">Google Rating</div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-[#7ac142]">
+                    {companyData.stats.reviewsCount}
+                  </div>
+                  <div className="text-xs text-gray-500 font-medium mt-1">Google Reviews</div>
                 </div>
               </div>
             </div>
@@ -132,8 +128,8 @@ export default function AboutPage() {
             <div className="lg:col-span-6 relative">
               <div className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-2xl bg-gray-100">
                 <Image
-                  src="/images/projects/project-villa.jpg"
-                  alt="D Technologies Engineers at work"
+                  src="/images/services/service-home-theatre-v2.jpg"
+                  alt="WinTech Home Theatre and Security Showcase"
                   fill
                   className="object-cover"
                 />
@@ -157,16 +153,16 @@ export default function AboutPage() {
                   Our Mission
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-light text-[#1a1a1a] tracking-tight mb-4 leading-snug">
-                  Uncompromising Protection Through Engineering Excellence
+                  Reliable Technology Backed by Honest Local Service
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500 font-light leading-relaxed">
-                  To empower residential and commercial property owners across South India with certified, zero-compromise electronic surveillance, automated convenience, and clean solar energy through reliable hardware, transparent pricing, and world-class post-installation service.
+                  To protect every family and business with high-clarity CCTV cameras, enrich living rooms with calibrated Dolby Atmos cinema sound, and simplify office HR attendance with zero-error biometric terminals.
                 </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-500 font-light">
                 <CheckCircle2 className="w-4 h-4 text-[#7ac142]" />
-                <span>Zero compromise on component authenticity and safety standards.</span>
+                <span>Genuine products with clear package warranties.</span>
               </div>
             </div>
 
@@ -180,16 +176,16 @@ export default function AboutPage() {
                   Our Vision
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-light text-white tracking-tight mb-4 leading-snug">
-                  Setting the Benchmark for Smart & Sustainable Infrastructure
+                  Your First Choice Security & Home Cinema Showroom
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-400 font-light leading-relaxed">
-                  To be South India&apos;s most recognized and respected technology integration brand, acknowledged by architects, builders, and property owners for our flawless technical precision, customer-centric support, and sustainable green energy leadership.
+                  To serve as the most trusted electronics integration showroom for residential home theatre enthusiasts, shop owners, and growing businesses seeking long-term reliability.
                 </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-gray-800 flex items-center gap-2 text-xs text-gray-400 font-light">
                 <CheckCircle2 className="w-4 h-4 text-[#7ac142]" />
-                <span>Enabling net-zero energy buildings with smart automated security.</span>
+                <span>Clean workmanship and responsive direct support.</span>
               </div>
             </div>
           </div>
@@ -201,8 +197,8 @@ export default function AboutPage() {
         <Container>
           <SectionHeading
             badge="Our Process"
-            title="A Systematic Six-Stage Engineering Methodology"
-            subtitle="We eliminate trial-and-error through rigorous site planning, precision installation, and dependable warranty support."
+            title="Six Steps From Demo to Clean Handover"
+            subtitle="We make selecting and installing CCTV, home cinema audio, or punching machines effortless."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

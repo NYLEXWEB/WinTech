@@ -143,7 +143,7 @@ export default function ServiceDetails({ service }: ServiceDetailsProps) {
 
             {/* Quick Assurance Box */}
             <div className="bg-[#f0f9eb] rounded-2xl p-6 border border-[#7ac142]/20 text-xs text-gray-700 space-y-2">
-              <div className="font-bold text-[#588e2c] text-sm">D Technologies Quality Guarantee</div>
+              <div className="font-bold text-[#588e2c] text-sm">{companyData.name} Quality Guarantee</div>
               <p>
                 All installations are executed by factory-certified engineers adhering to OEM guidelines, accompanied by genuine manufacturer warranties and 24/7 post-installation support.
               </p>

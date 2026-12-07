@@ -35,6 +35,7 @@ export default function MobileMenu({
 
       {/* Luxury Frosted Glass Drawer */}
       <div
+        data-lenis-prevent
         className="fixed inset-y-0 right-0 w-full max-w-sm flex flex-col z-50 overflow-y-auto border-l border-white/12 shadow-[0_25px_60px_rgba(0,0,0,0.8)] text-white"
         style={{
           background: "rgba(18, 14, 12, 0.96)",
@@ -49,7 +50,7 @@ export default function MobileMenu({
             onClick={onClose}
             className="text-base tracking-[0.25em] text-white font-light lowercase hover:text-[#7ac142] transition-colors"
           >
-            d technologies
+            wintech
           </Link>
 
           {/* Minimalist Glass Close Button */}
@@ -149,7 +150,7 @@ export default function MobileMenu({
           {/* Action 2: Direct WhatsApp Chat */}
           <a
             href={`https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(
-              "Hello D Technologies, I would like to connect for a consultation."
+              `Hello ${companyData.name} Team, I would like to connect for a consultation.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -157,7 +158,7 @@ export default function MobileMenu({
             className="w-full py-2.5 px-6 rounded-full bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/40 text-[#25D366] text-xs font-medium tracking-wide flex items-center justify-center gap-2 transition-all active:scale-95"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Chat on WhatsApp (+91 82817 23459)</span>
+            <span>Chat on WhatsApp ({companyData.phoneDisplay})</span>
           </a>
 
           {/* Direct Contact Details */}
@@ -167,7 +168,7 @@ export default function MobileMenu({
               className="flex items-center gap-2 hover:text-white transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#7ac142]" />
-              <span>+91 82817 23459</span>
+              <span>{companyData.phoneDisplay}</span>
             </a>
             <a
               href={companyData.googleMaps.placeUrl}
@@ -176,7 +177,7 @@ export default function MobileMenu({
               className="flex items-center gap-2 text-white/60 hover:text-white text-[11px] transition-colors"
             >
               <MapPin className="w-3.5 h-3.5 text-[#7ac142] shrink-0" />
-              <span>MHS Road, Pudunagaram, Palakkad, Kerala</span>
+              <span>{companyData.address.street}, {companyData.address.state}</span>
             </a>
           </div>
         </div>

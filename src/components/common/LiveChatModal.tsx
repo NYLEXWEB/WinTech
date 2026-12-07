@@ -16,12 +16,12 @@ export default function LiveChatModal({ isOpen, onClose }: LiveChatModalProps) {
   >([
     {
       sender: "agent",
-      text: "👋 Welcome to D Technologies Live Desk! We engineer 4K CCTV surveillance, Italian gate automation, smart touch home automation, and on-grid solar power plants.",
+      text: "👋 Welcome to WinTech Live Desk! We supply & install 4-Channel CCTV Kits, Home Theatre Packages, and Biometric Punching & Attendance Machines.",
       time: "Just now",
     },
     {
       sender: "agent",
-      text: "How can our engineering team assist your project today? Type your requirement below or tap a quick topic to start a direct live conversation on WhatsApp (+91 82817 23459).",
+      text: `How can our team assist you today? Type your requirement below or tap a quick topic to start a direct conversation on WhatsApp (${companyData.phoneDisplay}).`,
       time: "Just now",
     },
   ]);
@@ -29,11 +29,11 @@ export default function LiveChatModal({ isOpen, onClose }: LiveChatModalProps) {
   if (!isOpen) return null;
 
   const quickPrompts = [
-    "📹 4K CCTV Camera Quotation",
-    "🚪 Italian Gate Automation Site Survey",
-    "☀️ Rooftop Solar Net Metering Assessment",
-    "🏡 Smart Touch Home Automation",
-    "🔐 Biometric Access & Intercom",
+    "📹 4-Channel CCTV Package Quote",
+    "🔊 5.1 / 7.1 Home Theatre Demo",
+    "🕒 Face & Fingerprint Punching Machine",
+    "📽️ 4K Projector & Cinema Room",
+    "🔐 Video Door Phone & Alarms",
   ];
 
   const handleSend = (textToSend?: string) => {
@@ -51,16 +51,16 @@ export default function LiveChatModal({ isOpen, onClose }: LiveChatModalProps) {
     ]);
     setInputMessage("");
 
-    // Open WhatsApp directly to 8281723459
+    // Open WhatsApp directly
     const encoded = encodeURIComponent(
-      `Hello D Technologies, I am connecting via Try D-Tech Live Chat regarding:\n"${text}"`
+      `Hello ${companyData.name} Team, I am connecting via WinTech Live Chat regarding:\n"${text}"`
     );
     window.open(`https://wa.me/${companyData.whatsappNumber}?text=${encoded}`, "_blank");
   };
 
   const handleDirectWhatsApp = () => {
     const encoded = encodeURIComponent(
-      "Hello D Technologies, I would like to connect with your technical desk for an instant consultation."
+      `Hello ${companyData.name} Team, I would like to connect with your desk for product pricing and consultation.`
     );
     window.open(`https://wa.me/${companyData.whatsappNumber}?text=${encoded}`, "_blank");
   };
@@ -90,7 +90,7 @@ export default function LiveChatModal({ isOpen, onClose }: LiveChatModalProps) {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white tracking-wide">
-                  Try D-Tech Live Desk
+                  Try WinTech Live Desk
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#25D366]/20 text-[#25D366] border border-[#25D366]/30">
                   Online
@@ -164,7 +164,7 @@ export default function LiveChatModal({ isOpen, onClose }: LiveChatModalProps) {
               <MessageCircle className="w-4 h-4" />
             </div>
             <div className="text-[11px] text-white/70">
-              Direct line: <span className="font-semibold text-white">+91 82817 23459</span>
+              Direct line: <span className="font-semibold text-white">{companyData.phoneDisplay}</span>
             </div>
           </div>
 
@@ -188,7 +188,7 @@ export default function LiveChatModal({ isOpen, onClose }: LiveChatModalProps) {
           >
             <input
               type="text"
-              placeholder="Type your requirement (e.g. 4K CCTV for 4BHK villa)..."
+              placeholder="Type your requirement (e.g. 4-Channel CCTV for shop)..."
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               className="flex-1 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-white placeholder-white/40 text-xs sm:text-sm focus:outline-none focus:border-[#25D366]"
@@ -209,7 +209,7 @@ export default function LiveChatModal({ isOpen, onClose }: LiveChatModalProps) {
             className="mt-2.5 w-full py-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Open Direct WhatsApp Live Chat (82817 23459)</span>
+            <span>Open Direct WhatsApp Live Chat ({companyData.phoneDisplay})</span>
           </button>
         </div>
       </div>

@@ -11,7 +11,7 @@ export default function WhatsAppButton() {
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
     const encoded = encodeURIComponent(
-      message || "Hello D Technologies, I would like to get a quote and consultation."
+      message || `Hello ${companyData.name} Team, I would like to get product details and a quote.`
     );
     window.open(`https://wa.me/${companyData.whatsappNumber}?text=${encoded}`, "_blank");
     setMessage("");
@@ -27,12 +27,12 @@ export default function WhatsAppButton() {
             <div className="flex items-center gap-3">
               <div className="relative">
                 <div className="w-10 h-10 rounded-full bg-[#7ac142] flex items-center justify-center font-bold text-white text-lg">
-                  D
+                  W
                 </div>
                 <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white" />
               </div>
               <div>
-                <h4 className="font-semibold text-sm">D Technologies Helpdesk</h4>
+                <h4 className="font-semibold text-sm">{companyData.name} Helpdesk</h4>
                 <p className="text-xs text-emerald-400 font-medium">Online • Instant WhatsApp Reply</p>
               </div>
             </div>
@@ -47,10 +47,10 @@ export default function WhatsAppButton() {
 
           <div className="p-4 bg-[#f8f9fa] space-y-3 text-xs sm:text-sm">
             <div className="bg-white p-3 rounded-xl rounded-tl-none shadow-xs border border-gray-100 max-w-[85%] text-gray-700">
-              👋 Hi there! Need quick assistance with CCTV, Smart Home, Gate Motors, or Solar Systems?
+              👋 Hi there! Need quick details on 4-Channel CCTV Kits, Home Theatre Packages, or Punching Machines?
             </div>
             <div className="bg-white p-3 rounded-xl rounded-tl-none shadow-xs border border-gray-100 max-w-[85%] text-gray-700">
-              Type your message below to connect directly with our technical team on WhatsApp!
+              Type your message below to connect directly with our team on WhatsApp!
             </div>
           </div>
 
@@ -77,7 +77,7 @@ export default function WhatsAppButton() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="group relative flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
-        aria-label="Chat with D Technologies on WhatsApp"
+        aria-label={`Chat with ${companyData.name} on WhatsApp`}
       >
         <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
